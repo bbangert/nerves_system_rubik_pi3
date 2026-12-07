@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased
+
+* **Build without `CONFIG_TRANSPARENT_HUGEPAGE`.** Since Linux 6.16, ext4
+  backs regular files with large folios when THP is built, and an mmap write
+  fault dirties the whole folio, so a one-byte store wrote back 16 KB-2 MB
+  instead of 4 KB (~100x flash write amplification for journald-style
+  workloads). The sysfs `madvise` policy doesn't gate file large folios, only
+  the build option does. Nothing is lost: ERTS never madvises hugepages on
+  arm (otp PR #8702), so BEAM got no huge pages under `madvise` anyway.
+
 ## v0.1.1
 
 * `rubik-usb-fw` found the `usb_fw` partition only via `findfs`, which the
