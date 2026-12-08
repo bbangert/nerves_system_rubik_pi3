@@ -2,10 +2,26 @@
 
 ## Unreleased
 
+* **Kernel: Qualcomm qcom-next `qcom-next-7.3-rc4-20261014` → mainline
+  stable 7.3.8** (kernel.org tarball). Build-proof only: no hardware gate
+  has been re-run on it. Mainline already has what qcom-next was taken for
+  (the `gunyah-wdt` driver, in mainline since 7.2, and the rubikpi3 DTS
+  with the PCIe Root Port `reset-gpios`). The DTB loses what qcom-next
+  adds on top: EUD on the USB-C High-Speed path (the connector goes
+  straight to the DWC3), CDSP thermal cooling, Venus `dma-coherent`, the
+  Adreno SMMU interconnect vote, ICE OPP tables, five fastrpc sessions on
+  one ADSP context bank, and the PMIC BCL and GP M/N clock nodes. The
+  kernel loses qcom-next's revert of f5cd8a929c82, so Root Port AER/PME
+  use INTx instead of MSI. The README's Kernel section has the detail.
+  * The resolved `.config` matches qcom-next's apart from other SoCs'
+    drivers, `USB_DWC3_QCOM` (built in; qcom-next forces a module because
+    of its EUD dependency) and `ARM64_ERRATUM_2738461`, new and default-on
+    in 7.3.x for Cortex-A715/A720, now disabled.
+  * Patches 0003 and 0004 are regenerated for 7.3.8's line offsets; their
+    changes are unchanged.
 * `nerves_system_br` 1.35.3 → 1.35.5: Buildroot 2026.08.1 → 2026.08.2
   (for this system's packages: libarchive 3.8.10 and zlib 1.4), Erlang/OTP
-  29.1.2 → 29.1.3 and fwup 1.17.2, all security and bug fix releases. The
-  kernel is unchanged.
+  29.1.2 → 29.1.3 and fwup 1.17.2, all security and bug fix releases.
 * **Build without `CONFIG_TRANSPARENT_HUGEPAGE`.** Since Linux 6.16, ext4
   backs regular files with large folios when THP is built, and an mmap write
   fault dirties the whole folio, so a one-byte store wrote back 16 KB-2 MB

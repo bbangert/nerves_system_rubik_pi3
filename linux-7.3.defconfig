@@ -1,10 +1,8 @@
 # Rubik Pi 3 kernel config (Thundercomm Rubik Pi 3, QCS6490)
 #
-# Built against Qualcomm's qcom-next integration tree
-# (github.com/qualcomm-linux/kernel, the linux-qcom-next kernel meta-qcom
-# selects for QCS6490 machines; pinned in nerves_defconfig). Migrated from
-# the v7.2.10 mainline config via olddefconfig; see the "qcom-next (7.3)"
-# section at the end for the symbols that migration changed.
+# Built against mainline stable 7.3.x (pinned in nerves_defconfig). The
+# "7.3 / Rubik Pi 3 bring-up" section at the end holds the symbols the board
+# bring-up added.
 #
 # Derived from mainline arch/arm64/configs/defconfig (v7.1) with:
 #  - non-Qualcomm platform selections removed (ARCH_* and vendor-namespaced
@@ -1268,7 +1266,7 @@ CONFIG_UDMABUF=y
 CONFIG_QRTR=m
 CONFIG_QCOM_PD_MAPPER=m
 
-# ---- qcom-next (7.3) / Rubik Pi 3 bring-up ----
+# ---- 7.3 / Rubik Pi 3 bring-up ----
 # Renesas uPD720201 xHCI (1912:0014) on PCIe0: the two USB3 Type-A ports and
 # the AX88179B GbE sit behind it. It has no ROM, so without this driver the
 # generic xhci-pci claims it, times out (~25 s) and the ports stay dead. The
@@ -1328,10 +1326,11 @@ CONFIG_USB_NET_AX88179_178A=m
 # dropped here cost about 1.45 MB of resident kernel memory together, and
 # no devicetree node on this board binds any of them (the QCS6490 uses
 # PINCTRL_SC7280 and the sc7280 LPASS LPI driver, which stay on). The
-# remaining symbols are other 7.2 default-on options for hardware this
+# remaining symbols are other 7.2/7.3 default-on options for hardware this
 # SoC lacks: an IPQ clock controller, two X1P42100 clock modules, a
-# Cadence USB PCI glue module, errata for Cortex-A725 and HiSilicon HIP09
-# cores (this SoC is Cortex-A78/A55), and an Alibaba NIC vendor gate.
+# Cadence USB PCI glue module, errata for Cortex-A715/A720/A725 and
+# HiSilicon HIP09 cores (this SoC is Cortex-A78/A55), and an Alibaba NIC
+# vendor gate.
 # CONFIG_PINCTRL_GLYMUR is not set
 # CONFIG_PINCTRL_HAWI is not set
 # CONFIG_PINCTRL_IPQ5018 is not set
@@ -1384,6 +1383,7 @@ CONFIG_USB_NET_AX88179_178A=m
 # CONFIG_CLK_X1P42100_CAMCC is not set
 # CONFIG_CLK_X1P42100_VIDEOCC is not set
 # CONFIG_USB_CDNSP_PCI is not set
+# CONFIG_ARM64_ERRATUM_2738461 is not set
 # CONFIG_ARM64_ERRATUM_3821522 is not set
 # CONFIG_HISILICON_ERRATUM_162100125 is not set
 # CONFIG_NET_VENDOR_ALIBABA is not set
