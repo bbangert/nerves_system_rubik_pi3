@@ -1,12 +1,11 @@
 # Kernel maintenance
 
-The kernel is Qualcomm's qcom-next integration tree
-([qualcomm-linux/kernel](https://github.com/qualcomm-linux/kernel)),
-pinned by tag in `nerves_defconfig`
-(`BR2_LINUX_KERNEL_CUSTOM_REPO_VERSION`). qcom-next is force-pushed, so
-always pin a `qcom-next-*` snapshot tag, never the branch. The tag to move
-to is the one meta-qcom's `linux-qcom-next` recipe pins: that is the kernel
-Qualcomm's own Yocto BSP builds for QCS6490.
+The kernel is mainline stable from kernel.org, pinned by version in
+`nerves_defconfig` (`BR2_LINUX_KERNEL_CUSTOM_VERSION_VALUE`). Move to the
+newest point release of a maintained series. Qualcomm's qcom-next
+integration tree ([qualcomm-linux/kernel](https://github.com/qualcomm-linux/kernel),
+the `linux-qcom-next` kernel meta-qcom builds) is the fallback: it is
+force-pushed, so pin a `qcom-next-*` snapshot tag there, never the branch.
 
 ## Tracking upstream (do this on every kernel bump)
 
@@ -14,7 +13,7 @@ Qualcomm's own Yocto BSP builds for QCS6490.
    `patch -p1 --fuzz=0`. Regenerate any patch that needs fuzz or an
    offset; drop one only once its change is in the new tree. Today:
    - `0003` (sc7280 qmp-ufs HS-G4 PHY init table) is absent from mainline
-     and qcom-next.
+     (7.3.8) and qcom-next.
    - `0004` (`aspm-no-l1ss` on `&pcie1_port0`) works around the M.2 link
      dropping once L1.1 is allowed. Drop it only after an NVMe proves
      stable with L1.1 on the new tree.
@@ -46,5 +45,8 @@ Qualcomm's own Yocto BSP builds for QCS6490.
 
 ## Pending
 
-The next tag after `qcom-next-7.3-rc4-20261014` (`qcom-next-7.3-rc6-20261023`)
-has not been taken yet; it follows the procedure above.
+The move from `qcom-next-7.3-rc4-20261014` to mainline 7.3.8 is
+build-proof only: none of the gates in step 5 has been re-run on it.
+When bumping, check whether mainline has picked up what qcom-next still
+carries for this board (listed in the README's Kernel section), above
+all the Venus `dma-coherent` fix and the Adreno SMMU interconnect vote.

@@ -59,8 +59,9 @@ reflash over EDL.
 ## Hardware support
 
 All proofs were taken on the nerves_system_br 1.34.4 / toolchain 15.3.0
-line (the 1.35.x / 15.3.1 moves are build-proof only until re-gated); the
-evidence for every row, with dates, is in [docs/validation.md](docs/validation.md).
+line with the qcom-next kernel. The 1.35.x / 15.3.1 moves and the move to
+mainline 7.3.8 are build-proof only until re-gated; the evidence for every
+row, with dates, is in [docs/validation.md](docs/validation.md).
 
 | Feature | Status | Notes |
 | --- | --- | --- |
@@ -218,16 +219,39 @@ application data.
 
 ## Kernel
 
-The kernel is Qualcomm's qcom-next integration tree,
-[qualcomm-linux/kernel](https://github.com/qualcomm-linux/kernel) tag
-`qcom-next-7.3-rc4-20261014` (7.3.0-rc4), fetched by git and pinned by
-tag because qcom-next is force-pushed. It is the tag meta-qcom's
-`linux-qcom-next` recipe pins for QCS6490. Over mainline 7.2.10 it adds
-the `gunyah-wdt` watchdog driver and a newer rubikpi3 DTS (USB-C role
-switch and EUD routing, swapped QMP PHY supplies, PCIe port reset GPIOs).
-On a mainline 7.2.10 build, Ethernet, USB3, the watchdog and the GPU
-failed; on qcom-next they work. The device tree is the in-tree
-`qcom/qcs6490-thundercomm-rubikpi3`.
+The kernel is mainline stable Linux 7.3.8 from kernel.org. The device
+tree is the in-tree `qcom/qcs6490-thundercomm-rubikpi3`.
+
+The board was brought up on Qualcomm's qcom-next integration tree
+([qualcomm-linux/kernel](https://github.com/qualcomm-linux/kernel) tag
+`qcom-next-7.3-rc4-20261014`), and every hardware proof in
+[docs/validation.md](docs/validation.md) was taken on it, none yet on
+7.3.8. Of the reasons given for qcom-next, the `gunyah-wdt` driver
+(already in 7.2) and the PCIe Root Port `reset-gpios` in the rubikpi3
+DTS are in 7.3.8, the USB-C EUD routing is qcom-next's own (below), and
+neither tree's DTS changes the QMP PHY supplies. Ethernet, USB3, the
+watchdog and the GPU failed on 7.2.10 for missing config
+(`USB_XHCI_PCI_RENESAS`, `GUNYAH_WATCHDOG`, `DRM_LONTIUM_LT9611`, the
+deferred-probe timeout), fixed in the same release that moved to
+qcom-next. What qcom-next carries for this board
+that 7.3.8 lacks:
+
+- EUD on the USB-C High-Speed path (debug only). Mainline keeps EUD
+  disabled and wires the connector straight to the DWC3, which is the
+  usual Type-C role-switch path.
+- `dma-coherent` on the Venus node. Qualcomm saw corrupted input and
+  output on higher-resolution clips without it (sent to stable).
+- An interconnect vote for the Adreno SMMU and the arm-smmu code that
+  takes it. Without it Qualcomm saw intermittent GPU SMMU probe and
+  runtime failures on this SoC.
+- CDSP thermal mitigation: a QMI TMD cooling device throttles the CDSP
+  at 100 °C. Mainline only has the 110 °C critical trip.
+- ICE clock scaling for UFS (OPP tables), `qcom,nsessions = <5>` on one
+  ADSP fastrpc context bank (mainline gives it one session), and PMIC BCL
+  and GP M/N clock nodes whose drivers this config doesn't build.
+- A revert of upstream f5cd8a929c82. Mainline removes the Root Port's own
+  MSI/MSI-X capabilities, so AER/PME use INTx; Qualcomm reverts that
+  because INTx AER flooded their console with correctable errors.
 
 The configuration is `linux-7.3.defconfig` plus one fragment,
 `linux-hwdebug.config` (USB serial, hidraw, usbmon, USB/IP host, USB-CAN
@@ -245,14 +269,14 @@ and the kernel NFS server, for hardware-debug tooling). Two patches:
   (Thundercomm's downstream `qcom,refclk-always-on`) didn't help. NVMe is
   a module, so a slow or failing SSD never delays the root mount.
 
-The `arm-smmu ... iova=0x40100000 cbfrsynra=0x1c80` fault that sometimes
-follows NVMe probe comes from the Root Port's own AER/PME MSI (SID 0x1c80
-is RID 0). qcom-next keeps that MSI enabled as a workaround (it reverts
-upstream f5cd8a929c82). It is harmless to the NVMe, but Root Port AER/PME
-interrupts are lost.
+On qcom-next, an `arm-smmu ... iova=0x40100000 cbfrsynra=0x1c80` fault
+sometimes followed NVMe probe. It came from the Root Port's own AER/PME
+MSI (SID 0x1c80 is RID 0), which the revert above keeps enabled; Root
+Port AER/PME interrupts were lost. Mainline has no Root Port MSI, so
+that fault should not occur; whether INTx AER is quiet on this board is
+not yet known.
 
-The next qcom-next tag (`qcom-next-7.3-rc6-20261023`) has not been taken
-yet. Every kernel bump follows
+Every kernel bump follows
 [docs/kernel-maintenance.md](docs/kernel-maintenance.md).
 
 ## Hardware reference
