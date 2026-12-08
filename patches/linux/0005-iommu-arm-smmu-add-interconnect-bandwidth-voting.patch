@@ -34,6 +34,15 @@ precise ordering involved, this scenario is difficult to reproduce
 consistently.
 (also GDSC is involved in adreno usecases can have an independent vote)
 
+Local note: a failed icc_set_bw() only WARNs and the driver carries on.
+That is deliberate. icc_set_bw() restores the previous request when it
+fails, so the SMMU is left with no vote, which is exactly what unpatched
+7.3.8 does on every access; aborting probe or runtime resume would take
+the GPU's IOMMU, and so the GPU, down over what is otherwise an
+intermittent problem. Only a failure to acquire the path (including
+-EPROBE_DEFER) aborts probe. The code hunks are kept identical to the
+posted patch so this drops out cleanly once it reaches mainline.
+
 Link: https://lore.kernel.org/all/20260526-smmu_interconnect_addition-v2-2-2a6d8ca30d63@oss.qualcomm.com/
 Signed-off-by: Bibek Kumar Patro <bibek.patro@oss.qualcomm.com>
 

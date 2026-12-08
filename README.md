@@ -286,7 +286,9 @@ and the kernel NFS server, for hardware-debug tooling). Five patches:
   `0006-arm64-dts-qcom-kodiak-add-adreno-smmu-interconnect.patch`: the
   arm-smmu code that votes an interconnect path while the SMMU is active,
   and the GEM_NOC path on the Adreno SMMU node that gives it something to
-  vote. From qcom-next (posted to the list, not in mainline 7.3.8).
+  vote. From qcom-next (posted to the list, not in mainline 7.3.8). A failed
+  bandwidth vote only warns, as upstream does: it leaves the SMMU no worse
+  than unpatched mainline, and aborting would take the GPU's IOMMU down.
 - `0007-arm64-dts-qcom-sc7280-venus-dma-coherent.patch`: `dma-coherent` on
   the Venus node, from qcom-next (posted to the list, marked for stable).
 
