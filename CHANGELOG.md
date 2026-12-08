@@ -3,9 +3,14 @@
 ## Unreleased
 
 * **Kernel: Qualcomm qcom-next `qcom-next-7.3-rc4-20261014` → mainline
-  stable 7.3.8** (kernel.org tarball). Build-proof only: no hardware gate
-  has been re-run on it. Mainline already has what qcom-next was taken for
-  (the `gunyah-wdt` driver, in mainline since 7.2, and the rubikpi3 DTS
+  stable 7.3.8** (kernel.org tarball). Booted on a RUBIK Pi 3 by A/B OTA and
+  validated (back on WiFi in under 30 s). No bound platform device lost its
+  driver except `88e0000.eud` (gone on purpose) and `7c8000.crypto`, which
+  no longer binds `qcom-ice` (UFS inline crypto; unused). The EUD probe
+  failure, msm-dp-display `invalid resource` and qcomtee service errors seen
+  on qcom-next are gone. Not re-measured: Venus decode, Adreno GPU,
+  DSP/FastRPC inference, CDSP thermal cooling, UFS boot. Mainline already has what qcom-next was taken for
+  (the `gunyah-wdt` driver, which the 7.2.10 builds already had but did not enable, and the rubikpi3 DTS
   with the PCIe Root Port `reset-gpios`). The DTB loses what qcom-next
   adds on top: EUD on the USB-C High-Speed path (the connector goes
   straight to the DWC3), CDSP thermal cooling, Venus `dma-coherent`, the

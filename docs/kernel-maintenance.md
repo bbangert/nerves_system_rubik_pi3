@@ -45,8 +45,11 @@ force-pushed, so pin a `qcom-next-*` snapshot tag there, never the branch.
 
 ## Pending
 
-The move from `qcom-next-7.3-rc4-20261014` to mainline 7.3.8 is
-build-proof only: none of the gates in step 5 has been re-run on it.
+The move from `qcom-next-7.3-rc4-20261014` to mainline 7.3.8 has been booted
+(A/B OTA, validated, back on WiFi in under 30 s) but only part of step 5 has
+been re-run on it. Not re-measured: Venus decode, the GPU, DSP/FastRPC
+inference, CDSP thermal cooling and UFS boot. See validation.md for what was
+observed.
 When bumping, check whether mainline has picked up what qcom-next still
 carries for this board (listed in the README's Kernel section), above
 all the Venus `dma-coherent` fix and the Adreno SMMU interconnect vote.

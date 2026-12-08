@@ -58,10 +58,11 @@ reflash over EDL.
 
 ## Hardware support
 
-All proofs were taken on the nerves_system_br 1.34.4 / toolchain 15.3.0
-line with the qcom-next kernel. The 1.35.x / 15.3.1 moves and the move to
-mainline 7.3.8 are build-proof only until re-gated; the evidence for every
-row, with dates, is in [docs/validation.md](docs/validation.md).
+Unless a row says otherwise, its proof was taken on the nerves_system_br
+1.34.4 / toolchain 15.3.0 line with the qcom-next kernel (a pre-7.3.8
+snapshot). The current kernel is mainline 7.3.8, which has been booted but
+only partly re-measured: see [Kernel](#kernel). The evidence for every row,
+with dates, is in [docs/validation.md](docs/validation.md).
 
 | Feature | Status | Notes |
 | --- | --- | --- |
@@ -224,17 +225,28 @@ tree is the in-tree `qcom/qcs6490-thundercomm-rubikpi3`.
 
 The board was brought up on Qualcomm's qcom-next integration tree
 ([qualcomm-linux/kernel](https://github.com/qualcomm-linux/kernel) tag
-`qcom-next-7.3-rc4-20261014`), and every hardware proof in
-[docs/validation.md](docs/validation.md) was taken on it, none yet on
-7.3.8. Of the reasons given for qcom-next, the `gunyah-wdt` driver
-(already in 7.2) and the PCIe Root Port `reset-gpios` in the rubikpi3
-DTS are in 7.3.8, the USB-C EUD routing is qcom-next's own (below), and
-neither tree's DTS changes the QMP PHY supplies. Ethernet, USB3, the
-watchdog and the GPU failed on 7.2.10 for missing config
-(`USB_XHCI_PCI_RENESAS`, `GUNYAH_WATCHDOG`, `DRM_LONTIUM_LT9611`, the
-deferred-probe timeout), fixed in the same release that moved to
-qcom-next. What qcom-next carries for this board
-that 7.3.8 lacks:
+`qcom-next-7.3-rc4-20261014`) and most hardware proofs in
+[docs/validation.md](docs/validation.md) were taken on it. The `gunyah_wdt`
+watchdog driver is not a qcom-next feature: `drivers/watchdog/gunyah_wdt.c`
+is in mainline 7.2.10 and 7.3.8, and `GUNYAH_WATCHDOG=y` in
+`linux-7.3.defconfig` builds it. The 7.2.10 builds had no `/dev/watchdog0`
+because that option was off, along with `USB_XHCI_PCI_RENESAS`,
+`DRM_LONTIUM_LT9611` and a deferred-probe timeout that broke Ethernet, USB3
+and the GPU. The PCIe Root Port `reset-gpios` are in the in-tree rubikpi3
+DTS, and neither tree's DTS changes the QMP PHY supplies.
+
+Mainline 7.3.8 booted on a RUBIK Pi 3 by A/B OTA and validated; the board
+was back on WiFi in under 30 s. No platform device that was bound lost its
+driver, except `88e0000.eud` (the EUD debug hub, gone on purpose) and
+`7c8000.crypto`, which no longer binds `qcom-ice` (the UFS inline crypto
+engine; nothing uses it today). Three boot errors seen on qcom-next are
+gone: the EUD probe failure, the msm-dp-display `invalid resource` error and
+the qcomtee service failures. Not re-measured on mainline: Venus video
+decode, the Adreno GPU, DSP/FastRPC inference, CDSP thermal cooling
+(mainline lacks qcom-next's cooling patch) and UFS boot.
+
+What qcom-next carries for this board that 7.3.8 lacks (none of it is
+shipped now):
 
 - EUD on the USB-C High-Speed path (debug only). Mainline keeps EUD
   disabled and wires the connector straight to the DWC3, which is the
