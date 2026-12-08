@@ -61,14 +61,15 @@ qcomtee service failures.
 
 Not re-measured on mainline: Venus video decode, the Adreno GPU, DSP/FastRPC
 inference, CDSP thermal cooling (mainline lacks qcom-next's cooling patch) and
-UFS boot.
+UFS boot. The Venus and GPU re-runs also cover patches 0005-0007, which have
+only been compiled.
 
 ## VERSIONS (target stack, device-validated 2026-10-23 on qcom-next)
 
 | Component | Version | Notes |
 |---|---|---|
 | Boot firmware | Thundercomm `BOOT.MXF.1.0.c1-00364-KODIAKLA-1` (XBL + UEFI 6.0.250904) on UFS LUNs 1-6 | not written by Nerves; provides the (unused-by-default) firmware DT |
-| Kernel | Shipped now: mainline **7.3.8** + 2 patches (`patches/linux/`); booted 2026-12-08. The proofs in this file were taken on Qualcomm **qcom-next** tag `qcom-next-7.3-rc4-20261014` (7.3.0-rc4) | qcom-next is the kernel meta-qcom builds for QCS6490 (`linux-qcom-next`, same pin). `0003` is the SoC-generic qmp-ufs HS-G4 PHY init table (sc7280) from Radxa's kernel tree; `0004` sets `aspm-no-l1ss` on the M.2 port. Neither is in mainline or qcom-next |
+| Kernel | Shipped now: mainline **7.3.8** + 5 patches (`patches/linux/`); booted 2026-12-08. The proofs in this file were taken on Qualcomm **qcom-next** tag `qcom-next-7.3-rc4-20261014` (7.3.0-rc4) | qcom-next is the kernel meta-qcom builds for QCS6490 (`linux-qcom-next`, same pin). `0003` is the SoC-generic qmp-ufs HS-G4 PHY init table (sc7280) from Radxa's kernel tree; `0004` sets `aspm-no-l1ss` on the M.2 port. Neither is in mainline or qcom-next. `0005`-`0007` are qcom-next's arm-smmu interconnect vote, the kodiak Adreno SMMU `interconnects` and Venus `dma-coherent`; built, not yet run on hardware |
 | Devicetree | in-tree `qcom/qcs6490-thundercomm-rubikpi3.dtb` (mainline 7.3.8 now; qcom-next's on the 2026-10-23 proofs) | loaded by GRUB from the active slot |
 | GRUB | 2.14 (Buildroot 2026.08.2; 2.12 on the 2026-10-23 proofs), arm64-efi | builtin modules incl. `squash4`, `loadenv`, `fdt`, `regexp` |
 | Buildroot | 2026.08.2 via nerves_system_br 1.35.5 | Erlang/OTP 29.1.3; booted 2026-12-08. The 2026-10-23 proofs ran on 2026.05.2 via nerves_system_br 1.34.4, OTP 29.0.6 |

@@ -17,6 +17,10 @@ force-pushed, so pin a `qcom-next-*` snapshot tag there, never the branch.
    - `0004` (`aspm-no-l1ss` on `&pcie1_port0`) works around the M.2 link
      dropping once L1.1 is allowed. Drop it only after an NVMe proves
      stable with L1.1 on the new tree.
+   - `0005`-`0007` are qcom-next fixes (not yet in mainline 7.3.8): the
+     arm-smmu interconnect vote, the kodiak Adreno SMMU `interconnects`
+     that feeds it, and `dma-coherent` on the Venus node. Drop each once
+     the new tree has it (0005 and 0006 go together).
 2. Resolve `linux-7.3.defconfig` + `linux-hwdebug.config` against the old
    and the new tree and diff the two `.config`s for symbols the new kernel
    turns on by default. Audit each against the `compatible` strings in the
@@ -51,5 +55,5 @@ been re-run on it. Not re-measured: Venus decode, the GPU, DSP/FastRPC
 inference, CDSP thermal cooling and UFS boot. See validation.md for what was
 observed.
 When bumping, check whether mainline has picked up what qcom-next still
-carries for this board (listed in the README's Kernel section), above
-all the Venus `dma-coherent` fix and the Adreno SMMU interconnect vote.
+carries for this board (listed in the README's Kernel section), including
+the three patches above that are carried only until it does.

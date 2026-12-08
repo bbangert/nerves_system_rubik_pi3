@@ -13,8 +13,8 @@
   (the `gunyah-wdt` driver, which the 7.2.10 builds already had but did not enable, and the rubikpi3 DTS
   with the PCIe Root Port `reset-gpios`). The DTB loses what qcom-next
   adds on top: EUD on the USB-C High-Speed path (the connector goes
-  straight to the DWC3), CDSP thermal cooling, Venus `dma-coherent`, the
-  Adreno SMMU interconnect vote, ICE OPP tables, five fastrpc sessions on
+  straight to the DWC3), CDSP thermal cooling, the
+  ICE OPP tables, five fastrpc sessions on
   one ADSP context bank, and the PMIC BCL and GP M/N clock nodes. The
   kernel loses qcom-next's revert of f5cd8a929c82, so Root Port AER/PME
   use INTx instead of MSI. The README's Kernel section has the detail.
@@ -24,6 +24,11 @@
     in 7.3.x for Cortex-A715/A720, now disabled.
   * Patches 0003 and 0004 are regenerated for 7.3.8's line offsets; their
     changes are unchanged.
+  * New patches 0005-0007 carry two qcom-next fixes mainline 7.3.8 lacks:
+    the arm-smmu interconnect vote with the kodiak Adreno SMMU
+    `interconnects` that feeds it (0005, 0006), and Venus `dma-coherent`
+    (0007). They apply with no offset and compile (arm-smmu objects, the
+    rubikpi3 DTB carries both properties) but have not run on hardware.
 * Kernel config: remove `CMA`, `DMA_CMA`, `CMA_SIZE_MBYTES` and the legacy
   iptables backends (`NETFILTER_XTABLES_LEGACY`, `IP_NF_IPTABLES_LEGACY`,
   `IP6_NF_IPTABLES_LEGACY`) with their `IP_NF_*`/`IP6_NF_*` tables and
