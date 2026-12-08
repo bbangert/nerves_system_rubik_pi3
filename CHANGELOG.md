@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## v0.2.0
 
 * **Kernel: Qualcomm qcom-next `qcom-next-7.3-rc4-20261014` → mainline
   stable 7.3.8** (kernel.org tarball). Booted on a RUBIK Pi 3 by A/B OTA and
