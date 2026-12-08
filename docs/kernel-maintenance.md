@@ -29,8 +29,8 @@ force-pushed, so pin a `qcom-next-*` snapshot tag there, never the branch.
    is never empty (other-SoC options, and requests Kconfig legitimately
    overrides), so compare the two: they must match apart from what the
    bump intends. A new entry is a renamed or re-parented symbol, dropped
-   silently (7.3 did this to `CMA_SIZE_MBYTES`, `CRYPTO_DEV_QCOM_RNG` and
-   the legacy iptables symbols; see the CHANGELOG history).
+   silently (7.3 did this to `CRYPTO_DEV_QCOM_RNG`; see the CHANGELOG
+   history).
 4. Decompile the old and new `qcom/qcs6490-thundercomm-rubikpi3.dtb`
    (`dtc -I dtb -O dts`), normalise the phandle numbers, and diff. Every
    difference should trace to an upstream DTS change or a carried patch.

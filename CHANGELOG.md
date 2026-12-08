@@ -19,6 +19,17 @@
     in 7.3.x for Cortex-A715/A720, now disabled.
   * Patches 0003 and 0004 are regenerated for 7.3.8's line offsets; their
     changes are unchanged.
+* Kernel config: remove `CMA`, `DMA_CMA`, `CMA_SIZE_MBYTES` and the legacy
+  iptables backends (`NETFILTER_XTABLES_LEGACY`, `IP_NF_IPTABLES_LEGACY`,
+  `IP6_NF_IPTABLES_LEGACY`) with their `IP_NF_*`/`IP6_NF_*` tables and
+  targets and `NETFILTER_XT_TARGET_CHECKSUM`. The "Kernel 7.2.10 →
+  Qualcomm qcom-next" entry says 7.3 stopped turning CMA on and newly gates
+  iptables; in fact the mainline 7.2.10 builds had neither, and the product
+  is nftables-only. No devicetree node needs a CMA pool and no iptables
+  userland ships. `NETFILTER_XTABLES` is now set explicitly so the xt
+  match modules that stay still build. `NF_NAT` and `NF_REJECT_IPV4`/`6`
+  were only selected by the legacy tables; the product's container
+  fragment sets `NF_NAT` itself and nothing needs the REJECT helpers.
 * `nerves_system_br` 1.35.3 → 1.35.5: Buildroot 2026.08.1 → 2026.08.2
   (for this system's packages: libarchive 3.8.10 and zlib 1.4), Erlang/OTP
   29.1.2 → 29.1.3 and fwup 1.17.2, all security and bug fix releases.
