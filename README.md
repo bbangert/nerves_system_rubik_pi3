@@ -59,7 +59,7 @@ reflash over EDL.
 ## Hardware support
 
 All proofs were taken on the nerves_system_br 1.34.4 / toolchain 15.3.0
-line (the 1.35.3 / 15.3.1 move is build-proof only until re-gated); the
+line (the 1.35.x / 15.3.1 moves are build-proof only until re-gated); the
 evidence for every row, with dates, is in [docs/validation.md](docs/validation.md).
 
 | Feature | Status | Notes |

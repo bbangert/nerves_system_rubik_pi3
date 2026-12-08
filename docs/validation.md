@@ -6,9 +6,10 @@ Hardware support table in the [README](../README.md) cites this page.
 These proofs were taken while this system lived in
 [nerves_system_vagus](https://github.com/bbangert/nerves_system_vagus) as
 its `rubik_pi3` target (the v0.5.x line: nerves_system_br 1.34.4,
-Buildroot 2026.05.2, Erlang/OTP 29.0.6, toolchain 15.3.0). The move to
-nerves_system_br 1.35.3 / toolchain 15.3.1 (v0.6.0 there, v0.1.0 here) is
-build-proof only until the gates below are re-run.
+Buildroot 2026.05.2, Erlang/OTP 29.0.6, toolchain 15.3.0). The moves to
+nerves_system_br 1.35.3 / toolchain 15.3.1 (v0.6.0 there, v0.1.0 here) and
+then 1.35.5 (Buildroot 2026.08.2, Erlang/OTP 29.1.3) are build-proof only
+until the gates below are re-run.
 
 The tables are kept as recorded. Rows about podman and the Home Assistant
 stack exercised that product's layer on top of this system; this system
