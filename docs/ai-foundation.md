@@ -12,7 +12,7 @@ in [validation.md](validation.md)):
 - **Firmware** (`/lib/firmware/qcom/...`, installed by
   `package/rubik-pi3-firmware`): a board-native ADSP pair from upstream
   linux-firmware (`qcom/qcs6490/Thundercomm/RubikPi3/adsp.mbn` =
-  `ADSP.HT.5.5.c8-00217-KODIAK-1`, with matching fastrpc shells), and a
+  `ADSP.HT.5.5.c8-00249.1-KODIAK-1`, with matching fastrpc shells), and a
   generic CDSP pair (`qcom/qcs6490/cdsp.mbn` = `CDSP.HT.2.5.c3-00134-KODIAK-1`,
   since no Rubik Pi 3 CDSP set exists upstream). Adreno GMU/SQE/zap
   (`a660_*`) and Venus (`vpu-2.0/venus.mbn`) firmware come from the same

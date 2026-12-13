@@ -71,15 +71,15 @@ only been compiled.
 | Boot firmware | Thundercomm `BOOT.MXF.1.0.c1-00364-KODIAKLA-1` (XBL + UEFI 6.0.250904) on UFS LUNs 1-6 | not written by Nerves; provides the (unused-by-default) firmware DT |
 | Kernel | Shipped now: mainline **7.3.8** + 5 patches (`patches/linux/`); booted 2026-12-08. The proofs in this file were taken on Qualcomm **qcom-next** tag `qcom-next-7.3-rc4-20261014` (7.3.0-rc4) | qcom-next is the kernel meta-qcom builds for QCS6490 (`linux-qcom-next`, same pin). `0003` is the SoC-generic qmp-ufs HS-G4 PHY init table (sc7280) from Radxa's kernel tree; `0004` sets `aspm-no-l1ss` on the M.2 port. Neither is in mainline or qcom-next. `0005`-`0007` are qcom-next's arm-smmu interconnect vote, the kodiak Adreno SMMU `interconnects` and Venus `dma-coherent`; built, not yet run on hardware |
 | Devicetree | in-tree `qcom/qcs6490-thundercomm-rubikpi3.dtb` (mainline 7.3.8 now; qcom-next's on the 2026-10-23 proofs) | loaded by GRUB from the active slot |
-| GRUB | 2.14 (Buildroot 2026.08.2; 2.12 on the 2026-10-23 proofs), arm64-efi | builtin modules incl. `squash4`, `loadenv`, `fdt`, `regexp` |
-| Buildroot | 2026.08.2 via nerves_system_br 1.35.5 | Erlang/OTP 29.1.3; booted 2026-12-08. The 2026-10-23 proofs ran on 2026.05.2 via nerves_system_br 1.34.4, OTP 29.0.6 |
+| GRUB | Shipped now: 2.16 (Buildroot 2026.11). Booted 2026-12-08: 2.14; 2.12 on the 2026-10-23 proofs. arm64-efi | builtin modules incl. `squash4`, `loadenv`, `fdt`, `regexp` |
+| Buildroot | Shipped now: 2026.11 via nerves_system_br 1.36.1 (Erlang/OTP 29.2). Booted 2026-12-08: 2026.08.2 via 1.35.5, OTP 29.1.3. The 2026-10-23 proofs ran on 2026.05.2 via nerves_system_br 1.34.4, OTP 29.0.6 |
 | Toolchain | `aarch64-nerves-linux-gnu` 15.3.1 (glibc); 15.3.0 on the 2026-10-23 proofs | `-march=armv8.2-a` |
-| linux-firmware | 20260810 (Buildroot pin; 20260410 on the 2026-10-23 proofs) | source for Adreno/Venus/GENI/CDSP blobs |
+| linux-firmware | Shipped now: 20261019 (Buildroot pin). 20260810 booted 2026-12-08; 20260410 on the 2026-10-23 proofs | source for Adreno/Venus/GENI/CDSP blobs |
 | CDSP firmware | `qcom/qcs6490/cdsp.mbn` = **CDSP.HT.2.5.c3-00134-KODIAK-1** | matched pair with shells below; same generic set the Q6A port validated |
 | CDSP shells/skels | hexagon-dsp-binaries `qcm6490/Thundercomm/RB3gen2/CDSP.HT.2.5.c3-00134-KODIAK-1` | → `/usr/lib/dsp/cdsp` |
-| ADSP firmware | `qcom/qcs6490/Thundercomm/RubikPi3/adsp.mbn` = **ADSP.HT.5.5.c8-00217-KODIAK-1** | board-native pair (upstream linux-firmware ships a RubikPi3 board dir) |
-| ADSP shells | hexagon-dsp-binaries `qcs6490/Thundercomm/RubikPi3/ADSP.HT.5.5.c8-00217-KODIAK-1` | → `/usr/lib/dsp/adsp` |
-| fastrpc userspace | v1.0.8 (qualcomm/fastrpc) | search path patched to `/usr/lib/dsp/{cdsp,adsp}` |
+| ADSP firmware | `qcom/qcs6490/Thundercomm/RubikPi3/adsp.mbn` = **ADSP.HT.5.5.c8-00249.1-KODIAK-1** shipped now; **ADSP.HT.5.5.c8-00217-KODIAK-1** on every proof here | board-native pair (upstream linux-firmware ships a RubikPi3 board dir) |
+| ADSP shells | hexagon-dsp-binaries `qcs6490/Thundercomm/RubikPi3/ADSP.HT.5.5.c8-00249.1-KODIAK-1` (00217 on the proofs) | → `/usr/lib/dsp/adsp` |
+| fastrpc userspace | Shipped now: v1.0.10; v1.0.8 on the proofs (qualcomm/fastrpc) | search path patched to `/usr/lib/dsp/{cdsp,adsp}` |
 | QAIRT | — not shipped (user-provisioned to `/data/qairt`); **2.47.0.260601 validated on this system** | `lib/aarch64-oe-linux-gcc11.2` → `/data/qairt/lib`, `lib/hexagon-v68/unsigned` → `/data/qairt/dsp`; HTP validator PASS and a context-binary graph run, 2026-10-23 |
 | Venus firmware | `qcom/vpu-2.0/venus.mbn` (= `vpu/vpu20_p1.mbn`) | |
 | WiFi/BT firmware | brcmfmac43456-sdio.{bin,clm_blob} + board NVRAM (armbian/vendor pins), BCM4345C5.hcd (vendor pin) | installed by `package/rubik-pi3-firmware` |
