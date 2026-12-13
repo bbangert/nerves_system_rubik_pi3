@@ -1,5 +1,46 @@
 # Changelog
 
+## v0.3.0
+
+* `nerves_system_br` 1.35.5 → 1.36.1: Buildroot 2026.08.2 → 2026.11 and
+  Erlang/OTP 29.1.3 → 29.2. `nerves_defconfig` needs no change: all 78
+  symbols it sets or unsets exist in 2026.11, none is in
+  `Config.in.legacy`, and a `make defconfig` against the patched tree
+  resolves each to the requested value (the external toolchain stays 15.3.1;
+  `BR2_TOOLCHAIN_EXTERNAL_GCC_15` is still a valid choice). Of the 91 target and host packages in the build
+  graph, the ones that matter here moved as follows:
+  * GRUB 2.14 → 2.16. Buildroot carries a revert of 2.16's
+    4 GB limit on arm64 EFI allocations (`GRUB_EFI_MAX_USABLE_ADDRESS`), so
+    GRUB allocates as 2.14 did. All builtin modules in
+    `BR2_TARGET_GRUB2_BUILTIN_MODULES_EFI` still exist in 2.16. `bootaa64.efi`
+    is written only by the `complete` task, so an OTA does not replace the
+    GRUB already on a board.
+  * linux-firmware 20260810 → 20261019. Every file this system installs from
+    it is byte-identical, except the RubikPi3 `adsp.mbn` (see the next entry).
+  * libopenssl 3.6.5 → 3.5.10: Buildroot went back to the 3.5 series.
+  * libp11 0.4.20 and libconfuse 3.4. wpa_supplicant 2.12, wireless-regdb,
+    e2fsprogs, busybox, alsa, libyaml, libmd and libbsd are unchanged.
+* **ADSP firmware `ADSP.HT.5.5.c8-00217-KODIAK-1` →
+  `ADSP.HT.5.5.c8-00249.1-KODIAK-1`.** linux-firmware 20261019 moves its RubikPi3 `adsp.mbn` to 00249.1, and the
+  matched-pair check in `package/rubik-pi3-firmware` would otherwise fail the
+  build. `hexagon-dsp-binaries` moves from `2113cae2` to `ec521f11` for the
+  00249.1 shell set (14 files, the same names as the 00217 set; the shell
+  binary carries the 00249.1 build path). The CDSP image is unchanged in
+  linux-firmware, its c3-00134 shell directory is the identical git tree at
+  both pins, and so are the license files. The `armbian/firmware` (CLM blob,
+  NVRAM) and `rubikpi-ai/rubikpi3-firmware` (WiFi firmware, BT patchram) pins
+  stay: the two armbian files have the same blob at its current head, and the
+  vendor pin already is its head. No install path changed.
+* fastrpc 1.0.8 → 1.0.10. The release reworks session tracking (hash tables
+  in place of fixed arrays) and adds domain discovery by scanning
+  `/dev/fastrpc-*`, plus buffer-length validation of DSP replies. The device
+  node names (including `fastrpc-cdsp-secure`), the unsuffixed
+  `libcdsprpc.so`, the autotools build inputs (no new library dependency) and
+  the `DEFAULT_DSP_SEARCH_PATHS` line our `POST_PATCH` hook rewrites are
+  unchanged. The new CMake test suite is not part of the autotools build.
+* CI and `.tool-versions` use Erlang/OTP 29.2 and Elixir 1.20.5, matching
+  `nerves_system_br` 1.36.1.
+
 ## v0.2.0
 
 * **Kernel: Qualcomm qcom-next `qcom-next-7.3-rc4-20261014` → mainline
