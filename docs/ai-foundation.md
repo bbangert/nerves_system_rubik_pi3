@@ -22,7 +22,7 @@ in [validation.md](validation.md)):
   between sets). fastrpc's built-in search path is patched to include
   both, `cdsp/` first; ADSP-domain processes should set
   `ADSP_LIBRARY_PATH` explicitly.
-- **fastrpc userspace** (v1.0.8): `libcdsprpc.so`/`libadsprpc.so`, the
+- **fastrpc userspace** (v1.0.10): `libcdsprpc.so`/`libadsprpc.so`, the
   `adsprpcd`/`cdsprpcd` daemons in `/usr/sbin`, `fastrpc_test` (+ v68 test
   skels) and `fastrpc-healthcheck` in `/usr/bin`. `fastrpc-healthcheck`
   can't confirm modules here: it expects meta-qcom's `/usr/share/qcom`
