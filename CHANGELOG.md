@@ -1,5 +1,20 @@
 # Changelog
 
+## Unreleased
+
+* Kernel mainline stable 7.3.8 → 7.3.11 (kernel.org tarball). Patches
+  0003-0007 apply to 7.3.11 with `patch -p1 --fuzz=0`, no offsets and
+  none dropped: none of them is in 7.3.11. Not built or booted yet.
+* `hexagon-dsp-binaries` `ec521f11` → `f37e2236` (9 commits adding or
+  updating other SoCs' shells: QCS615, SA8797P, Eliza). The CDSP c3-00134
+  and ADSP 00249.1 shell directories and the three license files are
+  identical at both pins, so the installed files do not change.
+* `armbian/firmware` `d9846710` → `0fd4fb89`: the CLM blob and NVRAM
+  are byte-identical at the new head. `rubikpi-ai/rubikpi3-firmware`
+  `040261c2` is already its head.
+* CI: `softprops/action-gh-release` 3.0.5 → 3.1.1. Docs-only dependency
+  `earmark_parser` 1.4.46 → 1.4.49 in `mix.lock`.
+
 ## v0.3.0
 
 * `nerves_system_br` 1.35.5 → 1.36.1: Buildroot 2026.08.2 → 2026.11 and
