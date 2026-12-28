@@ -1,6 +1,9 @@
 # Changelog
 
-## Unreleased
+## v0.3.1
+
+Dependency refresh. Built in CI (a full Buildroot build) but not booted on a
+board; the Linux 7.3.11 kernel has not run on a Rubik Pi 3.
 
 * Kernel mainline stable 7.3.8 → 7.3.11 (kernel.org tarball). Patches
   0003-0007 apply to 7.3.11 with `patch -p1 --fuzz=0`, no offsets and

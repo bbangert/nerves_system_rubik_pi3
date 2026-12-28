@@ -115,7 +115,7 @@ package is not on Hex; depend on this repository):
 
 # in deps():
 {:nerves_system_rubik_pi3,
- github: "bbangert/nerves_system_rubik_pi3", tag: "v0.3.0",
+ github: "bbangert/nerves_system_rubik_pi3", tag: "v0.3.1",
  runtime: false, targets: :rubik_pi3}
 ```
 
