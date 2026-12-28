@@ -6,13 +6,11 @@ Dependency refresh. CI ran a full Buildroot build of the dependency-update
 branch (VERSION was still 0.3.0), not of the tagged release. Tested on one
 Rubik Pi 3 by OTA (`fwup` upgrade over SSH) from a 7.3.8 system, with
 firmware built locally from `main` (the merged dependency update) through the
-nerves_system_vagus product layer and the vagus application (vagus `main`,
-Home Assistant Core 2026.12.3 supported):
+nerves_system_vagus product layer and the vagus application (vagus `main`):
 
-* The board came back on the new slot, the slot was validated and the
-  containers started (Home Assistant Core among them). It was back on the
-  network, over the onboard WiFi that is its only link, 28 s after the
-  upload finished.
+* The board came back on the new slot, the slot was validated and its one
+  app container restarted. It was back on the network, over the onboard
+  WiFi that is its only link, 28 s after the upload finished.
 * A before/after inventory (sound cards, devfreq, RTC, watchdog, thermal
   zones, network interfaces, block devices, DRM, PCI, USB, hwmon, Bluetooth,
   loaded modules) is identical to the 7.3.8 system's, Bluetooth hci0 is
