@@ -2,12 +2,28 @@
 
 ## v0.3.1
 
-Dependency refresh. Built in CI (a full Buildroot build) but not booted on a
-board; the Linux 7.3.11 kernel has not run on a Rubik Pi 3.
+Dependency refresh. CI ran a full Buildroot build of the dependency-update
+branch (VERSION was still 0.3.0), not of the tagged release. Tested on one
+Rubik Pi 3 by OTA (`fwup` upgrade over SSH) from a 7.3.8 system, with
+firmware built locally from `main` (the merged dependency update) through the
+nerves_system_vagus product layer and the vagus application (vagus `main`,
+Home Assistant Core 2026.12.3 supported):
+
+* The board came back on the new slot, the slot was validated and the
+  containers started (Home Assistant Core among them). It was back on the
+  network, over the onboard WiFi that is its only link, 28 s after the
+  upload finished.
+* A before/after inventory (sound cards, devfreq, RTC, watchdog, thermal
+  zones, network interfaces, block devices, DRM, PCI, USB, hwmon, Bluetooth,
+  loaded modules) is identical to the 7.3.8 system's, Bluetooth hci0 is
+  present, and the kernel log has no new error lines.
+* Not done: a fresh flash of this release. GRUB is not replaced by an OTA,
+  so the GRUB 2.16 build stays unbooted by this test.
 
 * Kernel mainline stable 7.3.8 → 7.3.11 (kernel.org tarball). Patches
   0003-0007 apply to 7.3.11 with `patch -p1 --fuzz=0`, no offsets and
-  none dropped: none of them is in 7.3.11. Not built or booted yet.
+  none dropped: none of them is in 7.3.11. Booted on one Rubik Pi 3 by OTA
+  (see above).
 * `hexagon-dsp-binaries` `ec521f11` → `f37e2236` (9 commits adding or
   updating other SoCs' shells: QCS615, SA8797P, Eliza). The CDSP c3-00134
   and ADSP 00249.1 shell directories and the three license files are
